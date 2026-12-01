@@ -1,6 +1,6 @@
 [package]
 name = "tiny-whisper"
-version = "1.0.0"
+version = "1.1.0"
 description = "Local Whisper live-transcribe with push-to-talk"
 edition = "2021"
 rust-version = "1.77"
@@ -51,6 +51,11 @@ version = "3"
 
 [dependencies.enigo]
 version = "0.2"
+
+# To put the indicator over fullscreen apps (indicator.rs). Same version tao uses,
+# so this adds no new crates.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSWindow"] }
 
 [features]
 default = ["custom-protocol"]

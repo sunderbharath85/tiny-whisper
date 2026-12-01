@@ -5172,7 +5172,7 @@ dependencies = [
 
 [[package]]
 name = "tiny-whisper"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "anyhow",
  "arboard",
@@ -5182,6 +5182,7 @@ dependencies = [
  "futures-util",
  "hound",
  "log",
+ "objc2-app-kit",
  "once_cell",
  "ort",
  "parakeet-rs",

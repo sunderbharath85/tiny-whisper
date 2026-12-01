@@ -90,13 +90,13 @@ A fresh install walks you through downloading the recommended model, so you're d
 </picture>
 
 ### Floating indicator
-A small always-on-top pill shows what Tiny Whisper is doing, even when the main window is closed.
+A small island at the top centre of the screen, like the iPhone's Dynamic Island, shows what Tiny Whisper is doing, even when the main window is closed. It stays above other windows (on macOS, over fullscreen apps too) and lets clicks through to whatever is under it.
 
 | Listening | Hearing you | Writing | Recording a session | Error |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/indicator-listening.png" alt="Listening" width="180" /> | <img src="docs/screenshots/indicator-speaking.png" alt="Hearing you" width="180" /> | <img src="docs/screenshots/indicator-writing.png" alt="Writing" width="180" /> | <img src="docs/screenshots/indicator-recording.png" alt="Recording" width="180" /> | <img src="docs/screenshots/indicator-error.png" alt="Error" width="180" /> |
 
-Errors stay on the pill for a few seconds; hover it to read the full message.
+Errors stay on the island for a few seconds, and it grows to show the full message.
 
 ## Install
 

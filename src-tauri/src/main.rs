@@ -4,6 +4,7 @@ mod commands;
 mod config;
 mod gpu;
 mod hotkey;
+mod indicator;
 mod models;
 mod paster;
 mod recorder;
@@ -98,7 +99,7 @@ fn main() {
             std::thread::spawn(move || segment_worker(seg_app, seg_rx));
 
             build_tray(app.handle())?;
-            position_indicator(app.handle());
+            indicator::setup(app.handle());
             // Show settings window on first launch so the user isn't staring at a
             // hidden window after install. Close-to-tray keeps subsequent launches quiet.
             show_settings(app.handle());
@@ -355,22 +356,5 @@ fn show_settings(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("settings") {
         let _ = w.show();
         let _ = w.set_focus();
-    }
-}
-
-fn position_indicator(app: &AppHandle) {
-    if let Some(w) = app.get_webview_window("indicator") {
-        if let Ok(monitor) = w.current_monitor() {
-            if let Some(m) = monitor {
-                let size = m.size();
-                let scale = m.scale_factor();
-                let w_px = 240.0;
-                let h_px = 64.0;
-                let margin = 20.0;
-                let x = (size.width as f64 / scale) - w_px - margin;
-                let y = (size.height as f64 / scale) - h_px - margin - 40.0; // above taskbar
-                let _ = w.set_position(tauri::LogicalPosition::new(x, y));
-            }
-        }
     }
 }

@@ -1,4 +1,5 @@
 use crate::config::Settings;
+use crate::indicator::{self, hide_indicator, show_indicator};
 use crate::recorder::WavMsg;
 use crate::session_worker;
 use crate::sessions;
@@ -29,6 +30,7 @@ pub enum AppStatus {
 
 pub fn emit_status(app: &AppHandle, status: AppStatus) {
     let _ = app.emit("app://status", status);
+    indicator::raise_if_visible(app);
 }
 
 /// The parsed dictation and session shortcuts from `Settings`.
@@ -446,18 +448,6 @@ fn handle_session(app: &AppHandle, _app_handle: &AppHandle, event: ShortcutEvent
         session_worker::spawn_writer(app.clone(), wav_rx, id, started_at);
         show_indicator(app);
         emit_status(app, AppStatus::RecordingSession);
-    }
-}
-
-pub fn show_indicator(app: &AppHandle) {
-    if let Some(w) = app.get_webview_window("indicator") {
-        let _ = w.show();
-    }
-}
-
-pub fn hide_indicator(app: &AppHandle) {
-    if let Some(w) = app.get_webview_window("indicator") {
-        let _ = w.hide();
     }
 }
 

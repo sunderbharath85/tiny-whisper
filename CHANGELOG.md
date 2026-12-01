@@ -5,6 +5,20 @@ for the tagged version into the GitHub release notes, so write it for users.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changed
+- **The floating indicator moved to the top centre of the screen** as a black
+  island that springs to fit what it says, like the iPhone's Dynamic Island. It
+  appears on the screen your mouse is on and lets clicks through, so it never
+  gets in the way of the tabs and title bars under it.
+- Long errors now show in full: the island grows onto more lines instead of
+  needing a hover.
+
+### Fixed
+- The indicator now stays above other always-on-top windows instead of
+  sometimes coming up behind them, and on macOS it shows over fullscreen apps.
+
 ## [1.0.0] - 2026-11-24
 
 The first stable release: a completely redesigned app around the same private,

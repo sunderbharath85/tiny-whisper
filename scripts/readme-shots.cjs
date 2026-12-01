@@ -44,7 +44,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       await page.close();
     }
 
-    const ind = await browser.newPage({ viewport: { width: 240, height: 64 }, deviceScaleFactor: 2, colorScheme: "dark" });
+    // Same size as the indicator window in tauri.conf.json.
+    const ind = await browser.newPage({ viewport: { width: 400, height: 112 }, deviceScaleFactor: 2, colorScheme: "dark" });
     await ind.goto(`${APP}indicator.html`);
     await wait(600);
     const states = {
@@ -56,8 +57,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     };
     for (const [name, status] of Object.entries(states)) {
       await ind.evaluate((s) => window.__twMock.emit("app://status", s), status);
-      await wait(700);
-      await ind.screenshot({ path: path.join(OUT, `indicator-${name}.png`), omitBackground: true });
+      await wait(900);
+      // The window is larger than the island so it can grow; crop to the
+      // island plus room for its shadow.
+      const r = await ind.locator("#island").boundingBox();
+      const x = Math.max(0, Math.floor(r.x - 12));
+      const clip = { x, y: 0, width: Math.min(400, Math.ceil(r.x + r.width + 12)) - x, height: Math.min(112, Math.ceil(r.y + r.height + 16)) };
+      await ind.screenshot({ path: path.join(OUT, `indicator-${name}.png`), omitBackground: true, clip });
     }
 
     const web = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
